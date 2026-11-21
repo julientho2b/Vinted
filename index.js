@@ -31,7 +31,7 @@ app.all(/.*/, (req, res) => {
   return res.status(404).json({ message: "Not Found" });
 });
 
-const PORT = proccess.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Server started on ${PORT}`);
