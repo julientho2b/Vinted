@@ -6,9 +6,9 @@ const cors = require("cors");
 require("dotenv").config();
 
 cloudinary.config({
-  cloud_name: process.env.MONGODB_CLOUD_NAME,
-  api_key: process.env.MONGODB_API_KEY,
-  api_secret: process.env.MONGODB_API_SECRET,
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
 const app = express();
@@ -31,6 +31,8 @@ app.all(/.*/, (req, res) => {
   return res.status(404).json({ message: "Not Found" });
 });
 
-app.listen(process.env.PORT, () => {
-  console.log("Server started");
+const PORT = proccess.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server started on ${PORT}`);
 });
