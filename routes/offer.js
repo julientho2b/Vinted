@@ -91,8 +91,8 @@ router.get("/offers", async (req, res) => {
     }
 
     const offers = await Offer.find(filters)
+      .populate("owner", "account")
       .sort(sort)
-      .select("product_name product_price -_id")
       .limit(limit)
       .skip((page - 1) * limit);
 
