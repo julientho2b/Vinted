@@ -106,7 +106,11 @@ router.get("/offers", async (req, res) => {
 
 router.get("/offers/:id", async (req, res) => {
   try {
-    const showAnnounce = await Offer.findById(req.params.id);
+    const showAnnounce = await Offer.findById(req.params.id).populate(
+      "owner",
+      "account",
+    );
+
     if (showAnnounce === null) {
       return res.status(404).json({ message: "Offer not found" });
     }
